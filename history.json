@@ -27,17 +27,17 @@
  {
   "date": "2026-12-19",
   "players": {
-   "PA": {
-    "points": 73,
-    "gd": 17
+   "BS": {
+    "points": 74,
+    "gd": 8
    },
    "JF": {
-    "points": 70,
-    "gd": 11
+    "points": 73,
+    "gd": 14
    },
-   "BS": {
-    "points": 68,
-    "gd": 6
+   "PA": {
+    "points": 72,
+    "gd": 14
    },
    "TH": {
     "points": 57,
@@ -45,10 +45,10 @@
    },
    "BM": {
     "points": 53,
-    "gd": -13
+    "gd": -14
    },
    "SH": {
-    "points": 50,
+    "points": 51,
     "gd": -15
    }
   }
