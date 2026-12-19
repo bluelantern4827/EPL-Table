@@ -279,7 +279,7 @@ def render_leaderboard(rows):
         out.append(
             f'<li class="row{" lead" if r["rank"] == 1 else ""}">'
             f'<span class="rk">{rank}</span>'
-            f'<div class="who"><span class="name"><i class="dot s{r["slot"] % 5}"></i>{esc(r["initials"])}</span>'
+            f'<div class="who"><span class="name"><i class="dot s{r["slot"] % 6}"></i>{esc(r["initials"])}</span>'
             f"<small>{teams}</small></div>"
             f'<span class="num">{r["points"]}</span>'
             f'<span class="num sub">{fmt_gd(r["gd"])}</span></li>'
@@ -295,7 +295,7 @@ def render_table(teams, players):
     out = []
     for t in teams:
         tags = "".join(
-            f'<span class="tag"><i class="dot s{p["slot"] % 5}"></i>{esc(p["initials"])}</span>'
+            f'<span class="tag"><i class="dot s{p["slot"] % 6}"></i>{esc(p["initials"])}</span>'
             for p in owners.get(t["id"], [])
         )
         out.append(

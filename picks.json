@@ -6,6 +6,7 @@
     "BS": ["Manchester City", "Bournemouth", "Everton"],
     "SH": ["Liverpool", "Fulham", "Crystal Palace"],
     "BM": ["Brighton", "Coventry City", "Manchester United"],
-    "JF": ["Leeds United", "Chelsea", "Newcastle"]
+    "JF": ["Leeds United", "Chelsea", "Newcastle"],
+    "TH": ["Tottenham", "Aston Villa", "Nottingham Forest"]
   }
 }
