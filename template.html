@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{TITLE}}</title>
+<style>
+:root{
+  --bg:#f6f6f3; --card:#ffffff; --text:#1d1d1b; --muted:#66665f; --line:rgba(0,0,0,.09);
+  --lead:rgba(37,125,224,.08); --grid:rgba(0,0,0,.07); --btn:#ecece8;
+  --s0:#257de0; --s1:#f47230; --s2:#00b894; --s3:#f2a600; --s4:#ee7fac;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141413; --card:#1e1e1c; --text:#ecece8; --muted:#9c9c95; --line:rgba(255,255,255,.1);
+    --lead:rgba(51,140,237,.14); --grid:rgba(255,255,255,.08); --btn:#2b2b28;
+    --s0:#338ced; --s1:#e76624; --s2:#00a888; --s3:#d28e05; --s4:#e24d8b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;font-weight:600;margin:0}
+h2{font-size:17px;font-weight:600;margin:0 0 10px}
+.sub-head{color:var(--muted);font-size:13px;margin:2px 0 18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+.s0{background:var(--s0)}.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}
+
+/* leaderboard */
+.head,.row{display:grid;grid-template-columns:30px minmax(0,1fr) 44px 48px;gap:8px;align-items:start}
+.head{font-size:12px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.head span:nth-child(n+3){text-align:right}
+ol{list-style:none;margin:0;padding:0}
+.row{padding:11px 6px;margin:0 -6px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row.lead{background:var(--lead);border-radius:8px}
+.rk{font-weight:600;color:var(--muted)}
+.lead .rk{color:var(--text)}
+.name{font-weight:600;font-size:16px}
+.who small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:1px}
+.t{white-space:nowrap}
+.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.num.sub{font-weight:400;color:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin:10px 0 0}
+
+/* chart */
+.seg{display:inline-flex;background:var(--btn);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;border-radius:8px;min-height:40px;padding:0 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.chartbox{position:relative;height:300px}
+#chartnote{color:var(--muted);font-size:12px;margin:8px 0 0}
+
+/* table */
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.tools h2{margin:0}
+#more{font:inherit;font-size:14px;color:var(--text);background:var(--btn);border:0;border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th.l,td.team{text-align:left}
+td.pos,th.pos{text-align:left;width:26px;color:var(--muted)}
+td.pts{font-weight:600}
+.tn{margin-right:6px}
+.tag{display:inline-block;font-size:11px;line-height:1;padding:3px 6px 3px 5px;margin:1px 4px 1px 0;border-radius:999px;background:var(--btn);color:var(--text);white-space:nowrap}
+.tag .dot{width:7px;height:7px;margin-right:4px}
+table:not(.more) .x{display:none}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>{{TITLE}}</h1>
+  <p class="sub-head">{{SEASON}} season &middot; updated {{UPDATED}}</p>
+
+  <section>
+    <h2>Standings</h2>
+    <div class="head"><span>#</span><span>Player</span><span>Pts</span><span>GD</span></div>
+    <ol>
+{{LEADERBOARD}}
+    </ol>
+    <p class="note">Combined points from each player's three teams. Ties are broken by combined goal difference.</p>
+  </section>
+
+  <section>
+    <h2>Over the season</h2>
+    <div class="seg" role="group" aria-label="Chart view">
+      <button type="button" id="b-points" aria-pressed="true">Points</button>
+      <button type="button" id="b-rank" aria-pressed="false">Rank</button>
+    </div>
+    <div class="chartbox"><canvas id="chart" role="img" aria-label="Line chart of each player's combined points or rank by date"></canvas></div>
+    <p id="chartnote"></p>
+  </section>
+
+  <section>
+    <div class="tools">
+      <h2>Premier League table</h2>
+      <button type="button" id="more" aria-expanded="false">Show more</button>
+    </div>
+    <table id="league">
+      <thead><tr>
+        <th class="pos">#</th><th class="l">Team</th><th>P</th>
+        <th class="x">W</th><th class="x">D</th><th class="x">L</th><th class="x">GF</th><th class="x">GA</th>
+        <th>GD</th><th>Pts</th>
+      </tr></thead>
+      <tbody>
+{{TABLE}}
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Data from <a href="https://www.football-data.org">football-data.org</a>, refreshed daily.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+var DATA = {{CHART_DATA}};
+(function () {
+  var table = document.getElementById('league');
+  var more = document.getElementById('more');
+  more.addEventListener('click', function () {
+    var open = table.classList.toggle('more');
+    more.textContent = open ? 'Show less' : 'Show more';
+    more.setAttribute('aria-expanded', String(open));
+  });
+
+  var note = document.getElementById('chartnote');
+  if (typeof Chart === 'undefined') {
+    note.textContent = 'The chart could not load. The standings above are up to date.';
+    return;
+  }
+  if (DATA.labels.length < 3) {
+    note.textContent = 'The graph fills in as matchdays are played.';
+  }
+
+  var mode = 'points';
+  var chart = null;
+  var canvas = document.getElementById('chart');
+  var root = document.documentElement;
+
+  function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+  function build() {
+    var rank = mode === 'rank';
+    var n = DATA.players.length;
+    var text = css('--muted'), grid = css('--grid'), surface = css('--card');
+    var many = DATA.labels.length > 40;
+    var sets = DATA.players.map(function (p) {
+      var c = css('--s' + (p.slot % 5));
+      return {
+        label: p.initials,
+        data: rank ? p.rank : p.points,
+        borderColor: c, backgroundColor: c,
+        borderWidth: 2, tension: 0, spanGaps: true, clip: false,
+        pointRadius: many ? 0 : 4, pointHoverRadius: 6,
+        pointBorderColor: surface, pointBorderWidth: 2
+      };
+    });
+    if (chart) chart.destroy();
+    chart = new Chart(canvas, {
+      type: 'line',
+      data: { labels: DATA.labels, datasets: sets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 8, right: 10, left: 0, bottom: 0 } },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { color: text, usePointStyle: true, boxWidth: 8, boxHeight: 8, padding: 14 } },
+          tooltip: {
+            itemSort: function (a, b) { return rank ? a.parsed.y - b.parsed.y : b.parsed.y - a.parsed.y; },
+            callbacks: { label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y + (rank ? '' : ' pts'); } }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: text, maxTicksLimit: 6, maxRotation: 0 }, border: { color: grid } },
+          y: rank
+            ? { reverse: true, min: 1, max: n, ticks: { color: text, stepSize: 1, precision: 0 }, grid: { color: grid }, border: { display: false } }
+            : { beginAtZero: true, ticks: { color: text, precision: 0 }, grid: { color: grid }, border: { display: false } }
+        }
+      }
+    });
+  }
+
+  function setMode(next) {
+    mode = next;
+    document.getElementById('b-points').setAttribute('aria-pressed', String(next === 'points'));
+    document.getElementById('b-rank').setAttribute('aria-pressed', String(next === 'rank'));
+    build();
+  }
+  document.getElementById('b-points').addEventListener('click', function () { setMode('points'); });
+  document.getElementById('b-rank').addEventListener('click', function () { setMode('rank'); });
+
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', build);
+  } catch (e) {}
+  build();
+})();
+</script>
+</body>
+</html>

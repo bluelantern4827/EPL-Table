@@ -1,0 +1,11 @@
+{
+  "title": "Premier League Pick'em",
+  "timezone": "America/Chicago",
+  "players": {
+    "PA": ["Arsenal", "Brentford", "Sunderland"],
+    "BS": ["Manchester City", "Bournemouth", "Everton"],
+    "SH": ["Liverpool", "Fulham", "Crystal Palace"],
+    "BM": ["Brighton", "Coventry City", "Manchester United"],
+    "JF": ["Leeds United", "Chelsea", "Newcastle"]
+  }
+}
